@@ -1,0 +1,849 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CLASE 3: EL MUNDO DE LOS ÁTOMOS</title>
+    <style>
+        body {
+            font-family: 'Arial', sans-serif;
+            line-height: 1.8;
+            color: #000000;
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 20px;
+            background-color: #FFFFFF;
+            text-transform: uppercase;
+        }
+        .CONTENEDOR-TITULO {
+            background: linear-gradient(135deg, #E8F4FD 0%, #D1E9FF 50%, #BEE3F8 100%);
+            color: #1A365D;
+            padding: 40px;
+            border: 4px solid #3182CE;
+            border-radius: 15px;
+            text-align: center;
+            margin-bottom: 30px;
+            box-shadow: 0 4px 15px rgba(49, 130, 206, 0.2);
+        }
+        .CONTENEDOR-TITULO h1 {
+            font-size: 2.2em;
+            margin-bottom: 10px;
+            color: #1A365D;
+        }
+        .CONTENEDOR-TITULO h2 {
+            font-size: 1.8em;
+            background-color: #3182CE;
+            color: #FFFFFF;
+            display: inline-block;
+            padding: 10px 30px;
+            border-radius: 25px;
+            animation: float 3s ease-in-out infinite;
+        }
+        .PARTICULA, .INFO-CARTA {
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        .PARTICULA:hover, .INFO-CARTA:hover {
+            transform: scale(1.02);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        .TARJETA {
+            background: #FFFFFF;
+            padding: 30px;
+            border: 3px solid #000000;
+            border-radius: 15px;
+            margin-bottom: 30px;
+            position: relative;
+        }
+        .TARJETA h2 {
+            padding-right: 50px;
+        }
+        .BTN-AUDIO {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background-color: #3182CE;
+            color: white;
+            border: 2px solid #000000;
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            font-size: 20px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: transform 0.2s, background-color 0.2s;
+        }
+        .PARTICULA, .INFO-CARTA {
+            position: relative;
+            padding-right: 50px;
+        }
+        .PARTICULA .BTN-AUDIO, .INFO-CARTA .BTN-AUDIO {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            width: 30px;
+            height: 30px;
+            font-size: 14px;
+            border-width: 1px;
+        }
+        .BTN-AUDIO:hover {
+            background-color: #1A365D;
+            transform: scale(1.1);
+        }
+        .BTN-AUDIO.ACTIVE {
+            background-color: #E53E3E;
+            animation: pulse 1s infinite;
+        }
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+        h1, h2, h3 {
+            color: #000000;
+            margin-top: 0;
+            text-decoration: underline;
+        }
+        .DESTACADO {
+            background-color: #FFFFE0;
+            border: 2px solid #000000;
+            padding: 20px;
+            margin: 20px 0;
+            font-weight: BOLD;
+        }
+        .CONTENEDOR-VIDEO {
+            position: relative;
+            padding-bottom: 56.25%;
+            height: 0;
+            overflow: hidden;
+            max-width: 100%;
+            background: #000;
+            margin: 20px 0;
+            border: 3px solid #000000;
+        }
+        .CONTENEDOR-VIDEO iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+        }
+        .INFO-CARTA {
+            background-color: #F0F7FF;
+            border-left: 8px solid #3182CE;
+            padding: 15px;
+            margin: 10px 0;
+            border-radius: 8px;
+        }
+        .INFO-CARTA h3 {
+            margin: 0 0 5px 0;
+            font-size: inherit;
+            text-decoration: none;
+        }
+        .INFO-CARTA.SIMBOLO { border-left-color: #38A169; }
+        .INFO-CARTA.NUMERO { border-left-color: #3182CE; }
+        .INFO-CARTA.MASA { border-left-color: #805AD5; }
+        .PARTICULA {
+            background-color: #F0F7FF;
+            border-left: 8px solid #3182CE;
+            padding: 15px;
+            margin: 10px 0;
+            border-radius: 8px;
+        }
+        .PARTICULA.PROTON { border-left-color: #E53E3E; }
+        .PARTICULA.NEUTRON { border-left-color: #718096; }
+        .PARTICULA.ELECTRON { border-left-color: #3182CE; }
+
+        .IMAGEN-CONTENEDOR {
+            text-align: center;
+            margin: 25px 0;
+            padding: 15px;
+            background-color: #F0F0F0;
+            border: 1px solid #CCCCCC;
+            border-radius: 10px;
+        }
+        .IMAGEN-CONTENEDOR img {
+            max-width: 100%;
+            height: auto;
+            border: 2px solid #000000;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+        }
+        th, td {
+            border: 2px solid #000000;
+            padding: 15px;
+            text-align: center;
+        }
+        th { background-color: #E2E2E2; }
+        input[type="text"] {
+            width: 95%;
+            padding: 10px;
+            border: 2px solid #000000;
+            text-transform: uppercase;
+            font-weight: BOLD;
+            background-color: #FFFDE7;
+        }
+        .BOTON {
+            display: inline-block;
+            color: WHITE;
+            padding: 20px 40px;
+            text-decoration: none;
+            border: 3px solid #000000;
+            border-radius: 10px;
+            font-weight: BOLD;
+            margin: 10px;
+            text-align: center;
+            cursor: pointer;
+        }
+        .AZUL { background-color: #3182CE; }
+        
+        .BTN-DESCARGA {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background-color: #38A169;
+            color: white;
+            padding: 12px 25px;
+            border: 3px solid #1A365D;
+            border-radius: 30px;
+            font-weight: bold;
+            cursor: pointer;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+            z-index: 1000;
+            font-size: 14px;
+        }
+        .BTN-DESCARGA:hover {
+            background-color: #2F855A;
+            transform: scale(1.05);
+        }
+        
+        .PALABRAS-DRAG {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            justify-content: center;
+            margin: 20px 0;
+            padding: 15px;
+            background-color: #E8F4FD;
+            border-radius: 10px;
+            border: 2px dashed #3182CE;
+        }
+        .PALABRA {
+            background-color: #3182CE;
+            color: white;
+            padding: 10px 20px;
+            border-radius: 20px;
+            cursor: grab;
+            font-weight: bold;
+            transition: transform 0.2s, background-color 0.2s;
+            user-select: none;
+        }
+        .PALABRA:hover {
+            background-color: #1A365D;
+            transform: scale(1.05);
+        }
+        .PALABRA:active {
+            cursor: grabbing;
+        }
+        .PALABRA.USADA {
+            background-color: #718096;
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+        .DROP-ZONA {
+            background-color: #FED7D7 !important;
+            cursor: pointer;
+        }
+        .DROP-ZONA.CORRECTO {
+            background-color: #C6F6D5 !important;
+        }
+        .DROP-ZONA.INCORRECTO {
+            background-color: #FED7D7 !important;
+        }
+        .RESULTADO {
+            text-align: center;
+            padding: 15px;
+            margin-top: 15px;
+            font-weight: bold;
+            font-size: 1.2em;
+        }
+        .RESULTADO.OK { color: #38A169; }
+        .RESULTADO.MAL { color: #E53E3E; }
+        
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
+            40% { transform: translateY(-20px); }
+            60% { transform: translateY(-10px); }
+        }
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            10%, 30%, 50%, 70%, 90% { transform: translateX(-5px); }
+            20%, 40%, 60%, 80% { transform: translateX(5px); }
+        }
+        @keyframes celebrate {
+            0% { transform: scale(1) rotate(0deg); }
+            25% { transform: scale(1.1) rotate(-5deg); }
+            50% { transform: scale(1.2) rotate(5deg); }
+            75% { transform: scale(1.1) rotate(-5deg); }
+            100% { transform: scale(1) rotate(0deg); }
+        }
+        @keyframes pulse-green {
+            0% { box-shadow: 0 0 0 0 rgba(56, 161, 105, 0.7); }
+            70% { box-shadow: 0 0 0 15px rgba(56, 161, 105, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(56, 161, 105, 0); }
+        }
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-5px); }
+            100% { transform: translateY(0px); }
+        }
+        .ANIMATE-BOUNCE { animation: bounce 0.6s; }
+        .ANIMATE-SHAKE { animation: shake 0.5s; }
+        .ANIMATE-CELEBRATE { animation: celebrate 0.8s; }
+        .ANIMATE-PULSE { animation: pulse-green 1s; }
+        
+        .TARJETA:hover {
+            box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+            transform: translateY(-2px);
+            transition: all 0.3s ease;
+        }
+        .OPCION:hover {
+            transform: scale(1.02);
+            transition: transform 0.2s;
+        }
+        .BOTON:hover {
+            transform: scale(1.05);
+            transition: transform 0.2s;
+        }
+        
+        .QUIZ {
+            margin: 20px 0;
+        }
+        .PREGUNTA {
+            background-color: #F0F7FF;
+            border: 2px solid #3182CE;
+            border-radius: 10px;
+            padding: 15px;
+            margin-bottom: 15px;
+            position: relative;
+            padding-right: 50px;
+        }
+        .PREGUNTA .BTN-AUDIO {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            width: 30px;
+            height: 30px;
+            font-size: 14px;
+            border-width: 1px;
+        }
+        .PREGUNTA.CORRECTA {
+            background-color: #C6F6D5;
+            border-color: #38A169;
+        }
+        .PREGUNTA.INCORRECTA {
+            background-color: #FED7D7;
+            border-color: #E53E3E;
+        }
+        .OPCIONES {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            margin-top: 10px;
+        }
+        .OPCION {
+            background-color: white;
+            padding: 10px 15px;
+            border-radius: 8px;
+            cursor: pointer;
+            border: 2px solid #E2E2E2;
+            transition: all 0.2s;
+        }
+        .OPCION:hover {
+            border-color: #3182CE;
+            background-color: #EBF8FF;
+        }
+        .OPCION input {
+            margin-right: 10px;
+        }
+        .BTN-AUDIO-MINI {
+            background-color: #38A169;
+            color: white;
+            border: 1px solid #1A365D;
+            border-radius: 50%;
+            width: 25px;
+            height: 25px;
+            font-size: 12px;
+            cursor: pointer;
+            margin-left: 8px;
+            vertical-align: middle;
+        }
+        .BTN-AUDIO-MINI:hover {
+            background-color: #2F855A;
+        }
+        .TEXTO-OPCION {
+            margin-right: 5px;
+        }
+    </style>
+</head>
+<body>
+
+<button class="BTN-DESCARGA" onclick="descargarPDF()">📥 DESCARGAR PDF</button>
+
+<div class="CONTENEDOR-TITULO">
+    <h1>EDUCACIÓN CIENTÍFICA Y TECNOLÓGICA</h1>
+    <h2>CLASE N°2: EL MUNDO DE LOS ÁTOMOS</h2>
+</div>
+
+<div class="TARJETA" data-audio>
+    <button class="BTN-AUDIO" onclick="leerTexto(this)" title="Escuchar">🔊</button>
+    <h2>BIENVENIDA</h2>
+    <p>¡HOLA! ¿CÓMO ESTÁS? BIENVENIDO A LA CLASE NÚMERO 2. EN ESTA OPORTUNIDAD NOS ADENTRAREMOS EN EL MUNDO DE LOS ÁTOMOS, LAS UNIDADES BÁSICAS DE LA MATERIA.</p>
+    
+    <p><strong>MIRÁ EL VIDEO DE LA CLASE AQUÍ ABAJO:</strong></p>
+    <div class="CONTENEDOR-VIDEO">
+        <iframe src="https://drive.google.com/file/d/1DLnBbfcp8aPolyxs7fpyID5JvOsN9w48/preview" allow="autoplay"></iframe>
+    </div>
+
+    <div class="DESTACADO">
+        RECORDÁ: PODÉS RESPONDER LAS ACTIVIDADES ENVIANDO UN AUDIO SI TE RESULTA MÁS FÁCIL.
+    </div>
+</div>
+
+<div class="TARJETA" data-audio>
+    <button class="BTN-AUDIO" onclick="leerTexto(this)" title="Escuchar">🔊</button>
+    <h2>1. ¿QUÉ ES EL ÁTOMO Y CÓMO SE FORMA?</h2>
+    <p>TODO LO QUE NOS RODEA ESTÁ COMPUESTO POR UNIDADES BÁSICAS LLAMADAS ÁTOMOS. TIENEN PARTES MUY PEQUEÑAS LLAMADAS PARTÍCULAS SUBATÓMICAS:</p>
+    
+    <div class="IMAGEN-CONTENEDOR">
+        <img src="https://i.imgur.com/Cbx8j4X.png" alt="ESTRUCTURA DEL ÁTOMO">
+        <p><strong>DIBUJO DEL ÁTOMO Y SUS PARTES</strong></p>
+    </div>
+
+    <div class="PARTICULA PROTON">
+        <button class="BTN-AUDIO" onclick="leerTexto(this)" title="Escuchar">🔊</button>
+        <strong>A) PROTONES:</strong> TIENEN CARGA <strong>POSITIVA (+)</strong>. SE ENCUENTRAN ADENTRO DEL NÚCLEO (EN EL CENTRO).
+    </div>
+
+    <div class="PARTICULA NEUTRON">
+        <button class="BTN-AUDIO" onclick="leerTexto(this)" title="Escuchar">🔊</button>
+        <strong>B) NEUTRONES:</strong> <strong>NO TIENEN CARGA</strong> (SON NEUTROS). TAMBIÉN ESTÁN EN EL NÚCLEO JUNTO A LOS PROTONES.
+    </div>
+
+    <div class="PARTICULA ELECTRON">
+        <button class="BTN-AUDIO" onclick="leerTexto(this)" title="Escuchar">🔊</button>
+        <strong>C) ELECTRONES:</strong> TIENEN CARGA <strong>NEGATIVA (-)</strong>. SON MUY PEQUEÑOS Y GIRAN ALREDEDOR DEL NÚCLEO A MUCHA VELOCIDAD.
+    </div>
+</div>
+
+<div class="TARJETA" data-audio>
+    <button class="BTN-AUDIO" onclick="leerTexto(this)" title="Escuchar">🔊</button>
+    <h2>2. ¿CÓMO LEER LA TABLA PERIÓDICA?</h2>
+    <p>EN LA TABLA ENCONTRÁS LOS DATOS PARA IDENTIFICAR CADA ÁTOMO:</p>
+
+    <div class="IMAGEN-CONTENEDOR">
+        <img src="https://i.imgur.com/d8X24O0.png" alt="DATOS DEL ELEMENTO">
+    </div>
+
+    <div class="INFO-CARTA SIMBOLO">
+        <button class="BTN-AUDIO" onclick="leerTexto(this)" title="Escuchar">🔊</button>
+        <h3>SÍMBOLO QUÍMICO:</h3>
+        <p>ES UNA O DOS LETRAS QUE REPRESENTA UN ELEMENTO QUÍMICO (EJEMPLO: <strong>O</strong> PARA OXÍGENO).</p>
+    </div>
+
+    <div class="INFO-CARTA NUMERO">
+        <button class="BTN-AUDIO" onclick="leerTexto(this)" title="Escuchar">🔊</button>
+        <h3>NÚMERO ATÓMICO:</h3>
+        <p>ES EL NÚMERO DE <strong>PROTONES</strong> EN EL NÚCLEO DE UN ÁTOMO. POR EJEMPLO, EL DEL OXÍGENO ES 8.</p>
+    </div>
+
+    <div class="INFO-CARTA MASA">
+        <button class="BTN-AUDIO" onclick="leerTexto(this)" title="Escuchar">🔊</button>
+        <h3>MASA ATÓMICA:</h3>
+        <p>ES LA MASA PROMEDIO DE LOS ÁTOMOS DE UN ELEMENTO.</p>
+    </div>
+</div>
+
+<div class="TARJETA" data-audio>
+    <button class="BTN-AUDIO" onclick="leerTexto(this)" title="Escuchar">🔊</button>
+    <h2>3. EXPLORÁ LA TABLA</h2>
+    <div class="DESTACADO">
+        <p><strong>HACÉ CLICK ABAJO PARA VER LA TABLA PERIÓDICA COMPLETA EN ALTA DEFINICIÓN:</strong></p>
+        <center>
+            <a href="https://upload.wikimedia.org/wikipedia/commons/thumb/3/33/Periodic_table_large-es-updated-2018.svg/1920px-Periodic_table_large-es-updated-2018.svg.png" target="_blank" class="BOTON AZUL">🔍 ABRIR TABLA PERIÓDICA</a>
+        </center>
+    </div>
+
+    <div class="IMAGEN-CONTENEDOR">
+        <img src="https://i.imgur.com/1kfFTyP.png" alt="TABLA PERIÓDICA">
+    </div>
+</div>
+
+<div class="TARJETA" data-audio>
+    <button class="BTN-AUDIO" onclick="leerTexto(this)" title="Escuchar">🔊</button>
+    <h2>4. ACTIVIDAD N°1: COMPLETÁ LA TABLA</h2>
+    <p>CON LA AYUDA DE LA TABLA PERIÓDICA, TE INVITAMOS A COMPLETAR:</p>
+    <table>
+        <thead>
+            <tr>
+                <th>ELEMENTO</th>
+                <th>SÍMBOLO</th>
+                <th>N° ATÓMICO</th>
+                <th>ELECTRONES</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>NITRÓGENO</td>
+                <td>N</td>
+                <td>7</td>
+                <td>7</td>
+            </tr>
+            <tr>
+                <td>OXÍGENO</td>
+                <td><input type="text" placeholder="..."></td>
+                <td><input type="text" placeholder="..."></td>
+                <td><input type="text" placeholder="..."></td>
+            </tr>
+            <tr>
+                <td>CARBONO</td>
+                <td><input type="text" placeholder="..."></td>
+                <td><input type="text" placeholder="..."></td>
+                <td><input type="text" placeholder="..."></td>
+            </tr>
+            <tr>
+                <td>HIDRÓGENO</td>
+                <td><input type="text" placeholder="..."></td>
+                <td><input type="text" placeholder="..."></td>
+                <td><input type="text" placeholder="..."></td>
+            </tr>
+        </tbody>
+    </table>
+</div>
+
+<div class="TARJETA" data-audio>
+    <button class="BTN-AUDIO" onclick="leerTexto(this)" title="Escuchar">🔊</button>
+    <h2>5. ACTIVIDAD: OPCIÓN MÚLTIPLE</h2>
+    <p>RESPONDÉ LAS PREGUNTAS SELECCIONANDO LA RESPUESTA CORRECTA:</p>
+    
+    <div class="QUIZ">
+        <div class="PREGUNTA" data-correcta="PROTONES">
+            <button class="BTN-AUDIO" onclick="leerTexto(this)" title="Escuchar">🔊</button>
+            <p><strong>1. ¿Qué partícula tiene carga positiva?</strong></p>
+            <div class="OPCIONES">
+                <label class="OPCION"><input type="radio" name="p1" value="ELECTRONES"><span class="TEXTO-OPCION">ELECTRONES</span> <button class="BTN-AUDIO-MINI" onclick="leerOpcion(this, 'ELECTRONES')">🔊</button></label>
+                <label class="OPCION"><input type="radio" name="p1" value="PROTONES"><span class="TEXTO-OPCION">PROTONES</span> <button class="BTN-AUDIO-MINI" onclick="leerOpcion(this, 'PROTONES')">🔊</button></label>
+                <label class="OPCION"><input type="radio" name="p1" value="NEUTRONES"><span class="TEXTO-OPCION">NEUTRONES</span> <button class="BTN-AUDIO-MINI" onclick="leerOpcion(this, 'NEUTRONES')">🔊</button></label>
+            </div>
+        </div>
+        
+        <div class="PREGUNTA" data-correcta="NÚCLEO">
+            <button class="BTN-AUDIO" onclick="leerTexto(this)" title="Escuchar">🔊</button>
+            <p><strong>2. ¿Cómo se llama el centro del átomo?</strong></p>
+            <div class="OPCIONES">
+                <label class="OPCION"><input type="radio" name="p2" value="ELECTRONES"><span class="TEXTO-OPCION">ELECTRONES</span> <button class="BTN-AUDIO-MINI" onclick="leerOpcion(this, 'ELECTRONES')">🔊</button></label>
+                <label class="OPCION"><input type="radio" name="p2" value="NÚCLEO"><span class="TEXTO-OPCION">NÚCLEO</span> <button class="BTN-AUDIO-MINI" onclick="leerOpcion(this, 'NÚCLEO')">🔊</button></label>
+                <label class="OPCION"><input type="radio" name="p2" value="ÁTOMO"><span class="TEXTO-OPCION">ÁTOMO</span> <button class="BTN-AUDIO-MINI" onclick="leerOpcion(this, 'ÁTOMO')">🔊</button></label>
+            </div>
+        </div>
+        
+        <div class="PREGUNTA" data-correcta="8">
+            <button class="BTN-AUDIO" onclick="leerTexto(this)" title="Escuchar">🔊</button>
+            <p><strong>3. ¿Cuál es el número atómico del oxígeno?</strong></p>
+            <div class="OPCIONES">
+                <label class="OPCION"><input type="radio" name="p3" value="6"><span class="TEXTO-OPCION">6</span> <button class="BTN-AUDIO-MINI" onclick="leerOpcion(this, '6')">🔊</button></label>
+                <label class="OPCION"><input type="radio" name="p3" value="7"><span class="TEXTO-OPCION">7</span> <button class="BTN-AUDIO-MINI" onclick="leerOpcion(this, '7')">🔊</button></label>
+                <label class="OPCION"><input type="radio" name="p3" value="8"><span class="TEXTO-OPCION">8</span> <button class="BTN-AUDIO-MINI" onclick="leerOpcion(this, '8')">🔊</button></label>
+            </div>
+        </div>
+        
+        <div class="PREGUNTA" data-correcta="NEGATIVA">
+            <button class="BTN-AUDIO" onclick="leerTexto(this)" title="Escuchar">🔊</button>
+            <p><strong>4. ¿Qué tipo de carga tienen los electrones?</strong></p>
+            <div class="OPCIONES">
+                <label class="OPCION"><input type="radio" name="p4" value="POSITIVA"><span class="TEXTO-OPCION">POSITIVA</span> <button class="BTN-AUDIO-MINI" onclick="leerOpcion(this, 'POSITIVA')">🔊</button></label>
+                <label class="OPCION"><input type="radio" name="p4" value="NEGATIVA"><span class="TEXTO-OPCION">NEGATIVA</span> <button class="BTN-AUDIO-MINI" onclick="leerOpcion(this, 'NEGATIVA')">🔊</button></label>
+                <label class="OPCION"><input type="radio" name="p4" value="NEUTRA"><span class="TEXTO-OPCION">NEUTRA</span> <button class="BTN-AUDIO-MINI" onclick="leerOpcion(this, 'NEUTRA')">🔊</button></label>
+            </div>
+        </div>
+        
+        <div class="PREGUNTA" data-correcta="TABLA PERIÓDICA">
+            <button class="BTN-AUDIO" onclick="leerTexto(this)" title="Escuchar">🔊</button>
+            <p><strong>5. ¿Dónde se ordenan los elementos químicos?</strong></p>
+            <div class="OPCIONES">
+                <label class="OPCION"><input type="radio" name="p5" value="TABLA PERIÓDICA"><span class="TEXTO-OPCION">TABLA PERIÓDICA</span> <button class="BTN-AUDIO-MINI" onclick="leerOpcion(this, 'TABLA PERIÓDICA')">🔊</button></label>
+                <label class="OPCION"><input type="radio" name="p5" value="MAPA MENTAL"><span class="TEXTO-OPCION">MAPA MENTAL</span> <button class="BTN-AUDIO-MINI" onclick="leerOpcion(this, 'MAPA MENTAL')">🔊</button></label>
+                <label class="OPCION"><input type="radio" name="p5" value="CUADRO NUMÉRICO"><span class="TEXTO-OPCION">CUADRO NUMÉRICO</span> <button class="BTN-AUDIO-MINI" onclick="leerOpcion(this, 'CUADRO NUMÉRICO')">🔊</button></label>
+            </div>
+        </div>
+    </div>
+    
+    <button class="BOTON AZUL" onclick="verificarQuiz()" style="margin-top: 20px;">VERIFICAR RESPUESTAS</button>
+    <div class="RESULTADO" id="resultadoQuiz"></div>
+</div>
+
+<script>
+    let vozActual = null;
+
+    function obtenerVozEspanol() {
+        const voces = speechSynthesis.getVoices();
+        let vozEspanol = voces.find(v => v.lang.includes('es'));
+        
+        if (!vozEspanol) {
+            vozEspanol = voces.find(v => v.lang.includes('ES'));
+        }
+        
+        return vozEspanol || voces[0];
+    }
+
+    function cargarVoces() {
+        if (speechSynthesis.getVoices().length === 0) {
+            speechSynthesis.addEventListener('voiceschanged', () => {
+                obtenerVozEspanol();
+            });
+        }
+    }
+
+    function leerTexto(boton) {
+        let elemento;
+        
+        if (boton.closest('.PREGUNTA')) {
+            elemento = boton.closest('.PREGUNTA');
+        } else if (boton.closest('.PARTICULA')) {
+            elemento = boton.closest('.PARTICULA');
+        } else if (boton.closest('.INFO-CARTA')) {
+            elemento = boton.closest('.INFO-CARTA');
+        } else {
+            elemento = boton.closest('.TARJETA');
+        }
+        
+        let texto = '';
+        texto = elemento.innerText;
+        
+        const btnAudio = elemento.querySelectorAll('.BTN-AUDIO');
+        btnAudio.forEach(btn => {
+            texto = texto.replace(btn.innerText, '');
+        });
+        
+        const btnMini = elemento.querySelectorAll('.BTN-AUDIO-MINI');
+        btnMini.forEach(btn => {
+            texto = texto.replace(btn.innerText, '');
+        });
+        
+        texto = texto.replace(/\n/g, ' ').replace(/\s+/g, ' ').trim();
+
+        if (vozActual && speechSynthesis.speaking) {
+            speechSynthesis.cancel();
+            boton.classList.remove('ACTIVE');
+            boton.innerHTML = '🔊';
+            return;
+        }
+
+        const utterance = new SpeechSynthesisUtterance(texto);
+        utterance.lang = 'es-ES';
+        utterance.rate = 0.9;
+        utterance.pitch = 1;
+        
+        const voz = obtenerVozEspanol();
+        if (voz) {
+            utterance.voice = voz;
+        }
+
+        utterance.onstart = () => {
+            boton.classList.add('ACTIVE');
+            boton.innerHTML = '⏹';
+        };
+
+        utterance.onend = () => {
+            boton.classList.remove('ACTIVE');
+            boton.innerHTML = '🔊';
+        };
+
+        utterance.onerror = () => {
+            boton.classList.remove('ACTIVE');
+            boton.innerHTML = '🔊';
+        };
+
+        speechSynthesis.speak(utterance);
+        vozActual = utterance;
+    }
+
+    function leerOpcion(boton, texto) {
+        if (vozActual && speechSynthesis.speaking) {
+            speechSynthesis.cancel();
+        }
+
+        const utterance = new SpeechSynthesisUtterance(texto);
+        utterance.lang = 'es-ES';
+        utterance.rate = 0.9;
+        
+        const voz = obtenerVozEspanol();
+        if (voz) {
+            utterance.voice = voz;
+        }
+        
+        speechSynthesis.speak(utterance);
+    }
+
+    // DRAG AND DROP
+    const palabras = document.querySelectorAll('.PALABRA');
+    const dropZonas = document.querySelectorAll('.DROP-ZONA');
+    let palabraArrastrada = null;
+
+    palabras.forEach(palabra => {
+        palabra.addEventListener('dragstart', (e) => {
+            palabraArrastrada = palabra;
+            e.dataTransfer.setData('text/plain', palabra.dataset.respuesta);
+            setTimeout(() => palabra.style.opacity = '0.5', 0);
+        });
+
+        palabra.addEventListener('dragend', () => {
+            palabra.style.opacity = '1';
+            palabraArrastrada = null;
+        });
+    });
+
+    dropZonas.forEach(zona => {
+        zona.addEventListener('dragover', (e) => {
+            e.preventDefault();
+            zona.style.backgroundColor = '#BEE3F8';
+        });
+
+        zona.addEventListener('dragleave', () => {
+            if (!zona.value) {
+                zona.style.backgroundColor = '#FED7D7';
+            }
+        });
+
+        zona.addEventListener('drop', (e) => {
+            e.preventDefault();
+            const respuesta = e.dataTransfer.getData('text/plain');
+            
+            zona.value = respuesta;
+            zona.style.backgroundColor = '#C6F6D5';
+            
+            if (palabraArrastrada) {
+                palabraArrastrada.classList.add('USADA');
+                palabraArrastrada.setAttribute('draggable', 'false');
+            }
+            
+            verificarRespuestas();
+        });
+
+        zona.addEventListener('click', () => {
+            if (zona.value) {
+                const palabraOriginal = zona.value;
+                zona.value = '';
+                zona.style.backgroundColor = '#FED7D7';
+                
+                palabras.forEach(p => {
+                    if (p.dataset.respuesta === palabraOriginal) {
+                        p.classList.remove('USADA');
+                        p.setAttribute('draggable', 'true');
+                    }
+                });
+                
+                verificarRespuestas();
+            }
+        });
+    });
+
+    function verificarRespuestas() {
+        let correctas = 0;
+        dropZonas.forEach(zona => {
+            if (zona.value === zona.dataset.respuesta) {
+                correctas++;
+            }
+        });
+
+        const resultado = document.getElementById('resultado');
+        if (correctas === 4) {
+            resultado.innerHTML = '¡EXCELENTE! ¡COMPLETASTE TODAS LAS RESPUESTAS CORRECTAS! 🎉';
+            resultado.className = 'RESULTADO OK';
+        } else {
+            resultado.innerHTML = `LLEVAS ${correctas} DE 4 RESPUESTAS CORRECTAS`;
+            resultado.className = 'RESULTADO';
+        }
+    }
+
+    function verificarQuiz() {
+        const preguntas = document.querySelectorAll('.PREGUNTA');
+        let correctas = 0;
+        
+        preguntas.forEach(preg => {
+            const respuestaCorrecta = preg.dataset.correcta;
+            const seleccionada = preg.querySelector('input:checked');
+            const opciones = preg.querySelectorAll('.OPCION');
+            
+            opciones.forEach(op => {
+                op.style.backgroundColor = 'white';
+                op.style.borderColor = '#E2E2E2';
+            });
+            
+            preg.classList.remove('CORRECTA', 'INCORRECTA', 'ANIMATE-BOUNCE', 'ANIMATE-SHAKE');
+            
+            if (seleccionada) {
+                if (seleccionada.value === respuestaCorrecta) {
+                    correctas++;
+                    preg.classList.add('CORRECTA', 'ANIMATE-BOUNCE');
+                    seleccionada.parentElement.style.backgroundColor = '#C6F6D5';
+                    seleccionada.parentElement.style.borderColor = '#38A169';
+                } else {
+                    preg.classList.add('INCORRECTA', 'ANIMATE-SHAKE');
+                    seleccionada.parentElement.style.backgroundColor = '#FED7D7';
+                    seleccionada.parentElement.style.borderColor = '#E53E3E';
+                    
+                    opciones.forEach(op => {
+                        if (op.querySelector('input').value === respuestaCorrecta) {
+                            op.style.backgroundColor = '#C6F6D5';
+                            op.style.borderColor = '#38A169';
+                        }
+                    });
+                }
+            }
+        });
+        
+        const resultado = document.getElementById('resultadoQuiz');
+        if (correctas === 5) {
+            resultado.innerHTML = '¡PERFECTO! ¡ACERTASTE TODAS LAS 5 PREGUNTAS! 🌟';
+            resultado.className = 'RESULTADO OK ANIMATE-CELEBRATE';
+        } else {
+            resultado.innerHTML = `OBTUVISTE ${correctas} DE 5 RESPUESTAS CORRECTAS`;
+            resultado.className = 'RESULTADO';
+        }
+    }
+
+    function descargarPDF() {
+        const btn = document.querySelector('.BTN-DESCARGA');
+        const btnsAudio = document.querySelectorAll('.BTN-AUDIO');
+        
+        btn.style.display = 'none';
+        btnsAudio.forEach(b => b.style.display = 'none');
+        
+        const style = document.createElement('style');
+        style.innerHTML = `
+            @media print {
+                body { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+                .TARJETA { break-inside: avoid; margin-bottom: 20px; }
+                .CONTENEDOR-TITULO { background: #D1E9FF !important; color: #000 !important; }
+            }
+        `;
+        document.head.appendChild(style);
+        
+        window.print();
+        
+        setTimeout(() => {
+            btn.style.display = 'block';
+            btnsAudio.forEach(b => b.style.display = 'flex');
+            style.remove();
+        }, 100);
+    }
+
+    cargarVoces();
+</script>
+
+</body>
+</html>
