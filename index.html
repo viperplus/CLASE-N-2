@@ -16,23 +16,23 @@
             text-transform: uppercase;
         }
         .CONTENEDOR-TITULO {
-            background: linear-gradient(135deg, #E8F4FD 0%, #D1E9FF 50%, #BEE3F8 100%);
-            color: #1A365D;
+            background: linear-gradient(135deg, #EAFBF0 0%, #CFF3DA 50%, #A7E3B8 100%);
+            color: #1F5C3A;
             padding: 40px;
-            border: 4px solid #3182CE;
+            border: 4px solid #2F9E5F;
             border-radius: 15px;
             text-align: center;
             margin-bottom: 30px;
-            box-shadow: 0 4px 15px rgba(49, 130, 206, 0.2);
+            box-shadow: 0 4px 15px rgba(47, 158, 95, 0.2);
         }
         .CONTENEDOR-TITULO h1 {
             font-size: 2.2em;
             margin-bottom: 10px;
-            color: #1A365D;
+            color: #1F5C3A;
         }
         .CONTENEDOR-TITULO h2 {
             font-size: 1.8em;
-            background-color: #3182CE;
+            background-color: #2F9E5F;
             color: #FFFFFF;
             display: inline-block;
             padding: 10px 30px;
@@ -61,7 +61,7 @@
             position: absolute;
             top: 20px;
             right: 20px;
-            background-color: #3182CE;
+            background-color: #2F9E5F;
             color: white;
             border: 2px solid #000000;
             border-radius: 50%;
@@ -88,7 +88,7 @@
             border-width: 1px;
         }
         .BTN-AUDIO:hover {
-            background-color: #1A365D;
+            background-color: #1F5C3A;
             transform: scale(1.1);
         }
         .BTN-AUDIO.ACTIVE {
@@ -130,7 +130,7 @@
         }
         .INFO-CARTA {
             background-color: #F0F7FF;
-            border-left: 8px solid #3182CE;
+            border-left: 8px solid #2F9E5F;
             padding: 15px;
             margin: 10px 0;
             border-radius: 8px;
@@ -141,18 +141,18 @@
             text-decoration: none;
         }
         .INFO-CARTA.SIMBOLO { border-left-color: #38A169; }
-        .INFO-CARTA.NUMERO { border-left-color: #3182CE; }
+        .INFO-CARTA.NUMERO { border-left-color: #2F9E5F; }
         .INFO-CARTA.MASA { border-left-color: #805AD5; }
         .PARTICULA {
             background-color: #F0F7FF;
-            border-left: 8px solid #3182CE;
+            border-left: 8px solid #2F9E5F;
             padding: 15px;
             margin: 10px 0;
             border-radius: 8px;
         }
         .PARTICULA.PROTON { border-left-color: #E53E3E; }
         .PARTICULA.NEUTRON { border-left-color: #718096; }
-        .PARTICULA.ELECTRON { border-left-color: #3182CE; }
+        .PARTICULA.ELECTRON { border-left-color: #2F9E5F; }
 
         .IMAGEN-CONTENEDOR {
             text-align: center;
@@ -198,7 +198,7 @@
             text-align: center;
             cursor: pointer;
         }
-        .AZUL { background-color: #3182CE; }
+        .AZUL { background-color: #2F9E5F; }
         
         .BTN-DESCARGA {
             position: fixed;
@@ -207,7 +207,7 @@
             background-color: #38A169;
             color: white;
             padding: 12px 25px;
-            border: 3px solid #1A365D;
+            border: 3px solid #1F5C3A;
             border-radius: 30px;
             font-weight: bold;
             cursor: pointer;
@@ -227,12 +227,12 @@
             justify-content: center;
             margin: 20px 0;
             padding: 15px;
-            background-color: #E8F4FD;
+            background-color: #EAFBF0;
             border-radius: 10px;
-            border: 2px dashed #3182CE;
+            border: 2px dashed #2F9E5F;
         }
         .PALABRA {
-            background-color: #3182CE;
+            background-color: #2F9E5F;
             color: white;
             padding: 10px 20px;
             border-radius: 20px;
@@ -242,7 +242,7 @@
             user-select: none;
         }
         .PALABRA:hover {
-            background-color: #1A365D;
+            background-color: #1F5C3A;
             transform: scale(1.05);
         }
         .PALABRA:active {
@@ -324,7 +324,7 @@
         }
         .PREGUNTA {
             background-color: #F0F7FF;
-            border: 2px solid #3182CE;
+            border: 2px solid #2F9E5F;
             border-radius: 10px;
             padding: 15px;
             margin-bottom: 15px;
@@ -363,7 +363,7 @@
             transition: all 0.2s;
         }
         .OPCION:hover {
-            border-color: #3182CE;
+            border-color: #2F9E5F;
             background-color: #EBF8FF;
         }
         .OPCION input {
@@ -372,7 +372,7 @@
         .BTN-AUDIO-MINI {
             background-color: #38A169;
             color: white;
-            border: 1px solid #1A365D;
+            border: 1px solid #1F5C3A;
             border-radius: 50%;
             width: 25px;
             height: 25px;
@@ -709,7 +709,7 @@
     dropZonas.forEach(zona => {
         zona.addEventListener('dragover', (e) => {
             e.preventDefault();
-            zona.style.backgroundColor = '#BEE3F8';
+            zona.style.backgroundColor = '#A7E3B8';
         });
 
         zona.addEventListener('dragleave', () => {
@@ -828,7 +828,7 @@
             @media print {
                 body { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
                 .TARJETA { break-inside: avoid; margin-bottom: 20px; }
-                .CONTENEDOR-TITULO { background: #D1E9FF !important; color: #000 !important; }
+                .CONTENEDOR-TITULO { background: #CFF3DA !important; color: #000 !important; }
             }
         `;
         document.head.appendChild(style);
